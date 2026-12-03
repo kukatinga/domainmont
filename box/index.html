@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6 Boxes – Win KSh 5 (KSh 1 per play)</title>
+  <style>
+    body { margin: 0; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    #info {
+      position: absolute; top: 20px; left: 0; width: 100%;
+      text-align: center; color: white;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+      pointer-events: none; z-index: 10;
+    }
+    #info h1 { font-size: 2rem; margin-bottom: 5px; letter-spacing: 2px; }
+    #info p { font-size: 1.1rem; margin-top: 0; opacity: 0.9; }
+    #hud {
+      position: absolute; top: 100px; right: 20px;
+      background: rgba(0,0,0,0.7); color: #ffd966;
+      padding: 15px 25px; border-radius: 12px;
+      border: 2px solid #ffd966; font-size: 1.05rem;
+      z-index: 15; line-height: 1.6;
+    }
+    #hud .value { font-weight: bold; color: #fff; }
+    #message {
+      position: absolute; bottom: 100px; left: 0; width: 100%;
+      text-align: center; font-size: 1.8rem; font-weight: bold;
+      color: #ffdd44; text-shadow: 0 0 20px rgba(0,0,0,0.9);
+      pointer-events: none; z-index: 20;
+    }
+    #play-btn {
+      position: absolute; bottom: 30px; left: 50%;
+      transform: translateX(-50%);
+      padding: 14px 42px; font-size: 1.3rem; font-weight: bold;
+      background: #ffaa00; color: #222; border: none;
+      border-radius: 50px; cursor: pointer; z-index: 30;
+      box-shadow: 0 8px 0 #b37400, 0 10px 20px rgba(0,0,0,0.3);
+      transition: all 0.1s ease;
+    }
+    #play-btn:hover { background: #ffbb22; transform: translateX(-50%) translateY(-2px); }
+    #play-btn:active { transform: translateX(-50%) translateY(6px); box-shadow: 0 2px 0 #b37400; }
+    #play-btn:disabled { background: #888; box-shadow: 0 8px 0 #555; cursor: not-allowed; opacity: 0.7; }
+  </style>
+</head>
+<body>
+  <div id="info">
+    <h1>💰 PICK A BOX</h1>
+    <p>One box has KSh 5 · Play for KSh 1</p>
+  </div>
+  <div id="hud">
+    Balance: <span class="value" id="balance">KSh 100</span><br>
+    Wins: <span class="value" id="wins">0</span> / Plays: <span class="value" id="plays">0</span><br>
+    House Profit: <span class="value" id="profit">KSh 0</span>
+  </div>
+  <div id="message"></div>
+  <button id="play-btn">PLAY · KSh 1</button>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.128.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.128.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // --- Game config ---
+    const boxCount = 6;
+    const reward = 5;             // prize per win
+    const entryFee = 1;           // cost per play
+    const startingBalance = 100;  // player's starting wallet
+
+    // --- Game state ---
+    let winningBoxIndex = Math.floor(Math.random() * boxCount);
+    let gameActive = false;        // false = waiting for player to pay/play
+    let selectedIndex = -1;
+    let balance = startingBalance;
+    let totalPlays = 0;
+    let totalWins = 0;
+    let totalRevenue = 0;
+    let totalPayout = 0;
+
+    // DOM refs
+    const balanceEl = document.getElementById('balance');
+    const winsEl = document.getElementById('wins');
+    const playsEl = document.getElementById('plays');
+    const profitEl = document.getElementById('profit');
+    const messageEl = document.getElementById('message');
+    const playBtn = document.getElementById('play-btn');
+
+    function updateHUD() {
+      balanceEl.textContent = `KSh ${balance}`;
+      winsEl.textContent = totalWins;
+      playsEl.textContent = totalPlays;
+      profitEl.textContent = `KSh ${(totalRevenue - totalPayout).toFixed(2)}`;
+    }
+
+    // --- Scene setup ---
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x1a1a2e);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(5, 4, 10);
+    camera.lookAt(0, 0.5, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 0.5, 0);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.enableZoom = true;
+    controls.maxPolarAngle = Math.PI / 2.2;
+    controls.minDistance = 5;
+    controls.maxDistance = 18;
+
+    // --- Lights ---
+    scene.add(new THREE.AmbientLight(0x404060));
+
+    const dirLight = new THREE.DirectionalLight(0xfff5e6, 1);
+    dirLight.position.set(5, 10, 7);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.width = 1024;
+    dirLight.shadow.mapSize.height = 1024;
+    const d = 15;
+    dirLight.shadow.camera.left = -d;  dirLight.shadow.camera.right = d;
+    dirLight.shadow.camera.top = d;    dirLight.shadow.camera.bottom = -d;
+    dirLight.shadow.camera.near = 1;   dirLight.shadow.camera.far = 25;
+    scene.add(dirLight);
+
+    const fillLight = new THREE.PointLight(0x4466ff, 0.4);
+    fillLight.position.set(-5, 3, 5);
+    scene.add(fillLight);
+
+    // --- Ground ---
+    const ground = new THREE.Mesh(
+      new THREE.CylinderGeometry(6, 6, 0.3, 64),
+      new THREE.MeshStandardMaterial({ color: 0x2a2a4a, roughness: 0.7, metalness: 0.1 })
+    );
+    ground.position.y = -0.15;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    const gridHelper = new THREE.GridHelper(12, 20, 0xffaa00, 0x444466);
+    gridHelper.position.y = 0.01;
+    scene.add(gridHelper);
+
+    // --- Boxes ---
+    const boxes = [];
+    const boxWidth = 1.3, boxHeight = 1.3, boxDepth = 1.3;
+    const spacing = 2.1;
+    const startX = -((boxCount - 1) * spacing) / 2;
+    const colors = [0xe63946, 0xf4a261, 0x2a9d8f, 0x9c89b8, 0xf77f00, 0x06d6a0];
+
+    for (let i = 0; i < boxCount; i++) {
+      const cube = new THREE.Mesh(
+        new THREE.BoxGeometry(boxWidth, boxHeight, boxDepth),
+        new THREE.MeshStandardMaterial({
+          color: colors[i], roughness: 0.3, metalness: 0.2,
+          emissive: new THREE.Color(0x000000), emissiveIntensity: 0
+        })
+      );
+      cube.castShadow = true;
+      cube.receiveShadow = true;
+      const posX = startX + i * spacing;
+      cube.position.set(posX, boxHeight / 2, 0);
+      scene.add(cube);
+
+      const glow = new THREE.Mesh(
+        new THREE.BoxGeometry(boxWidth + 0.1, boxHeight + 0.1, boxDepth + 0.1),
+        new THREE.MeshBasicMaterial({
+          color: 0xffdd44, transparent: true, opacity: 0,
+          blending: THREE.AdditiveBlending, depthWrite: false
+        })
+      );
+      glow.position.copy(cube.position);
+      scene.add(glow);
+
+      boxes.push({
+        mesh: cube, glow, index: i,
+        initialPos: cube.position.clone(),
+        isOpen: false, color: colors[i], animStart: null
+      });
+    }
+
+    // --- Reset boxes to closed state ---
+    function resetBoxes() {
+      winningBoxIndex = Math.floor(Math.random() * boxCount);
+      selectedIndex = -1;
+      boxes.forEach((b, idx) => {
+        b.isOpen = false;
+        b.animStart = null;
+        b.mesh.material.color.setHex(colors[idx]);
+        b.mesh.material.emissive.setHex(0x000000);
+        b.mesh.material.emissiveIntensity = 0;
+        b.mesh.position.copy(b.initialPos);
+        b.mesh.rotation.set(0, 0, 0);
+        b.mesh.scale.set(1, 1, 1);
+        b.glow.material.opacity = 0;
+        b.glow.position.copy(b.initialPos);
+        b.glow.scale.set(1, 1, 1);
+      });
+      messageEl.textContent = '';
+      console.log('Winning box:', winningBoxIndex);
+    }
+
+    // --- Start a paid round ---
+    function startRound() {
+      if (balance < entryFee) {
+        messageEl.textContent = '❌ Not enough balance.';
+        return;
+      }
+      balance -= entryFee;
+      totalRevenue += entryFee;
+      totalPlays++;
+      updateHUD();
+
+      resetBoxes();
+      gameActive = true;
+      playBtn.disabled = true;
+      playBtn.textContent = 'PICK A BOX';
+    }
+
+    // --- Handle click on a box ---
+    const raycaster = new THREE.Raycaster();
+    const mouse = new THREE.Vector2();
+
+    function onClick(event) {
+      if (!gameActive) return;
+
+      mouse.x = (event.clientX / renderer.domElement.clientWidth) * 2 - 1;
+      mouse.y = -(event.clientY / renderer.domElement.clientHeight) * 2 + 1;
+      raycaster.setFromCamera(mouse, camera);
+
+      const intersects = raycaster.intersectObjects(boxes.map(b => b.mesh));
+      if (intersects.length === 0) return;
+
+      const hitMesh = intersects[0].object;
+      const boxData = boxes.find(b => b.mesh === hitMesh);
+      if (!boxData || boxData.isOpen || !gameActive) return;
+
+      gameActive = false;
+      selectedIndex = boxData.index;
+      boxData.isOpen = true;
+
+      const isWinner = (boxData.index === winningBoxIndex);
+      const box = boxData.mesh;
+
+      if (isWinner) {
+        box.material.color.setHex(0xffd700);
+        box.material.emissive.setHex(0xaa5500);
+        box.material.emissiveIntensity = 0.8;
+        balance += reward;
+        totalPayout += reward;
+        totalWins++;
+        messageEl.textContent = `🎉 YOU WIN KSh ${reward}!`;
+        messageEl.style.color = '#ffd966';
+        boxData.glow.material.opacity = 0.5;
+        boxData.glow.material.color.setHex(0xffaa00);
+      } else {
+        box.material.color.setHex(0x666666);
+        box.material.emissive.setHex(0x222222);
+        box.material.emissiveIntensity = 0.2;
+        messageEl.textContent = `❌ EMPTY! Prize was in another box.`;
+        messageEl.style.color = '#ff6666';
+        const winnerBox = boxes[winningBoxIndex];
+        winnerBox.mesh.material.emissive.setHex(0x44aa44);
+        winnerBox.mesh.material.emissiveIntensity = 0.6;
+        winnerBox.glow.material.opacity = 0.4;
+        winnerBox.glow.material.color.setHex(0x44ff44);
+      }
+
+      boxData.animStart = performance.now();
+      updateHUD();
+
+      // Re-enable play button
+      playBtn.disabled = balance < entryFee;
+      playBtn.textContent = balance >= entryFee ? `PLAY · KSh ${entryFee}` : 'INSUFFICIENT FUNDS';
+    }
+
+    // --- Animate loop ---
+    function animate() {
+      const time = performance.now();
+
+      boxes.forEach((b, idx) => {
+        if (!b.isOpen) {
+          const amp = gameActive ? 0.08 : 0.05;
+          b.mesh.position.y = b.initialPos.y + Math.sin(time * 0.004 + idx) * amp;
+        } else {
+          b.mesh.position.y = b.initialPos.y;
+        }
+        b.glow.position.y = b.mesh.position.y;
+
+        if (b.animStart) {
+          const elapsed = (time - b.animStart) / 300;
+          if (elapsed < 1) {
+            const scale = 1 + Math.sin(elapsed * Math.PI) * 0.25;
+            b.mesh.scale.set(scale, scale, scale);
+            b.glow.scale.set(scale, scale, scale);
+          } else {
+            b.mesh.scale.set(1, 1, 1);
+            b.glow.scale.set(1, 1, 1);
+            b.animStart = null;
+          }
+        }
+
+        if (!gameActive && b.index === winningBoxIndex && b.isOpen) {
+          const pulse = 0.3 + Math.sin(time * 0.01) * 0.2;
+          b.glow.material.opacity = Math.max(0.2, pulse);
+        }
+      });
+
+      controls.update();
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
+
+    // --- Listeners ---
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    renderer.domElement.addEventListener('click', onClick);
+    playBtn.addEventListener('click', startRound);
+
+    // Init
+    updateHUD();
+    resetBoxes();
+    animate();
+  </script>
+</body>
+</html>
