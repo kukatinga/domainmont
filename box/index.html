@@ -50,7 +50,7 @@
   <div id="hud">
     Balance: <span class="value" id="balance">KSh 100</span><br>
     Wins: <span class="value" id="wins">0</span> / Plays: <span class="value" id="plays">0</span><br>
-    House Profit: <span class="value" id="profit">KSh 0</span>
+    Best Win: <span class="value" id="best-win">KSh 0</span>
   </div>
   <div id="message"></div>
   <button id="play-btn">PLAY · KSh 1</button>
@@ -76,19 +76,18 @@
 
     // --- Game state ---
     let winningBoxIndex = Math.floor(Math.random() * boxCount);
-    let gameActive = false;        // false = waiting for player to pay/play
+    let gameActive = false;
     let selectedIndex = -1;
     let balance = startingBalance;
     let totalPlays = 0;
     let totalWins = 0;
-    let totalRevenue = 0;
-    let totalPayout = 0;
+    let bestWin = 0;
 
     // DOM refs
     const balanceEl = document.getElementById('balance');
     const winsEl = document.getElementById('wins');
     const playsEl = document.getElementById('plays');
-    const profitEl = document.getElementById('profit');
+    const bestWinEl = document.getElementById('best-win');
     const messageEl = document.getElementById('message');
     const playBtn = document.getElementById('play-btn');
 
@@ -96,7 +95,7 @@
       balanceEl.textContent = `KSh ${balance}`;
       winsEl.textContent = totalWins;
       playsEl.textContent = totalPlays;
-      profitEl.textContent = `KSh ${(totalRevenue - totalPayout).toFixed(2)}`;
+      bestWinEl.textContent = `KSh ${bestWin}`;
     }
 
     // --- Scene setup ---
@@ -210,7 +209,6 @@
         b.glow.scale.set(1, 1, 1);
       });
       messageEl.textContent = '';
-      console.log('Winning box:', winningBoxIndex);
     }
 
     // --- Start a paid round ---
@@ -220,7 +218,6 @@
         return;
       }
       balance -= entryFee;
-      totalRevenue += entryFee;
       totalPlays++;
       updateHUD();
 
@@ -260,8 +257,8 @@
         box.material.emissive.setHex(0xaa5500);
         box.material.emissiveIntensity = 0.8;
         balance += reward;
-        totalPayout += reward;
         totalWins++;
+        if (reward > bestWin) bestWin = reward;
         messageEl.textContent = `🎉 YOU WIN KSh ${reward}!`;
         messageEl.style.color = '#ffd966';
         boxData.glow.material.opacity = 0.5;
@@ -282,7 +279,6 @@
       boxData.animStart = performance.now();
       updateHUD();
 
-      // Re-enable play button
       playBtn.disabled = balance < entryFee;
       playBtn.textContent = balance >= entryFee ? `PLAY · KSh ${entryFee}` : 'INSUFFICIENT FUNDS';
     }
