@@ -403,83 +403,6 @@
     }
     .cta-note { margin-top:1.25rem; font-size:0.78rem; color:var(--text-3); }
 
-    /* ── Pop-Out Checkout Modal ── */
-    .checkout-modal-backdrop {
-      display:none;
-      position:fixed;
-      inset:0;
-      z-index:99999;
-      background:rgba(0,0,0,0.78);
-      backdrop-filter:blur(4px);
-      align-items:center;
-      justify-content:center;
-      padding:16px;
-    }
-    .checkout-modal-backdrop.open {
-      display:flex;
-    }
-    .checkout-modal-card {
-      position:relative;
-      width:100%;
-      max-width:520px;
-      height:90vh;
-      max-height:760px;
-      background:#0f1115;
-      border:1px solid #262b36;
-      border-radius:14px;
-      overflow:hidden;
-      display:flex;
-      flex-direction:column;
-      box-shadow:0 24px 64px rgba(0,0,0,0.65);
-    }
-    .checkout-modal-header {
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding:12px 16px;
-      border-bottom:1px solid #1e232d;
-      background:#14171f;
-      gap:12px;
-    }
-    .checkout-modal-title {
-      color:#f3f4f6;
-      font-size:0.88rem;
-      font-weight:600;
-      white-space:nowrap;
-      overflow:hidden;
-      text-overflow:ellipsis;
-    }
-    .checkout-modal-actions {
-      display:flex;
-      align-items:center;
-      gap:12px;
-      flex-shrink:0;
-    }
-    .checkout-modal-direct {
-      color:#a1a1aa;
-      font-size:0.76rem;
-      text-decoration:none;
-      transition:color 0.2s;
-    }
-    .checkout-modal-direct:hover { color:#f4f4f5; }
-    .checkout-modal-close {
-      background:transparent;
-      border:none;
-      color:#a1a1aa;
-      font-size:22px;
-      line-height:1;
-      cursor:pointer;
-      padding:0 4px;
-      transition:color 0.2s;
-    }
-    .checkout-modal-close:hover { color:#f4f4f5; }
-    .checkout-modal-iframe {
-      flex:1;
-      width:100%;
-      border:0;
-      background:#0f1115;
-    }
-
     /* ── Footer ── */
     footer { border-top:1px solid var(--border); padding:3.5rem 0 2rem; }
     .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; margin-bottom:3rem; }
@@ -549,7 +472,9 @@
       <a href="#faq">FAQ</a>
       <a href="/calculator">Calculator</a>
       <a href="/contact">Contact</a>
-      <a href="#pricing" class="btn-nav">Get KalshiBot</a>
+      <a href="https://kalshibot.gumroad.com/l/kalshibot?wanted=true"
+         class="btn-nav gumroad-button"
+         data-gumroad-overlay-open="true">Get KalshiBot</a>
     </div>
     <button class="mobile-btn" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">☰</button>
   </div>
@@ -564,7 +489,11 @@
         <h1>Trade Kalshi<br><em>on autopilot.</em></h1>
         <p class="hero-sub">Buy KalshiBot once and own it outright. No-code Windows and macOS desktop trading bot for Kalshi with AI Directional, Compounding, and Beast modes, paper trading, Telegram alerts, and full source code.</p>
         <div class="hero-btns">
-          <button type="button" class="btn btn-primary" onclick="openCheckoutModal('plan_SUhzoYcSzVhOQ', 'KalshiBot Desktop Licence — $199')">Get Desktop Licence ($199) →</button>
+          <a href="https://kalshibot.gumroad.com/l/kalshibot?wanted=true"
+             class="btn btn-primary gumroad-button"
+             data-gumroad-overlay-open="true">
+            Get Desktop Licence ($199) →
+          </a>
           <a href="#pricing" class="btn btn-ghost">See Pricing</a>
         </div>
         <div class="hero-stats">
@@ -650,13 +579,13 @@
     <div class="sh reveal">
       <div class="sh-label">How It Works</div>
       <h2>From checkout to live execution in minutes</h2>
-      <p>Purchase your Desktop Licence in the modal, download your installer from your member area, and configure your rules locally.</p>
+      <p>Purchase your Desktop Licence in the Gumroad overlay, download your installer from your member area, and configure your rules locally.</p>
     </div>
     <div class="steps-grid reveal">
       <div class="step">
         <div class="step-num">01</div>
         <h3>Own the Desktop Licence</h3>
-        <p>Buy the KalshiBot Desktop Licence once ($199) in the checkout modal—no mandatory monthly subscription required.</p>
+        <p>Buy the KalshiBot Desktop Licence once ($199) via the Gumroad checkout—no mandatory monthly subscription required.</p>
       </div>
       <div class="step">
         <div class="step-num">02</div>
@@ -699,9 +628,11 @@
           <li><span class="ck">✓</span>Complete, unencrypted source code</li>
           <li><span class="ck">✓</span>Keep using your purchased build indefinitely</li>
         </ul>
-        <button type="button" class="btn-plan btn-plan-solid" onclick="openCheckoutModal('plan_SUhzoYcSzVhOQ', 'KalshiBot Desktop Licence — $199')">
+        <a href="https://kalshibot.gumroad.com/l/kalshibot?wanted=true"
+           class="btn-plan btn-plan-solid gumroad-button"
+           data-gumroad-overlay-open="true">
           Buy Desktop Licence ($199)
-        </button>
+        </a>
       </div>
 
       <!-- Enterprise -->
@@ -717,9 +648,11 @@
           <li><span class="ck">✓</span>1-on-1 Windows VPS &amp; multi-subaccount setup</li>
           <li><span class="ck">✓</span>30 days priority engineering &amp; bug-fix support</li>
         </ul>
-        <button type="button" class="btn-plan btn-plan-outline" onclick="openCheckoutModal('plan_nhewxbM9pgEuE', 'KalshiBot Enterprise — $1,499')">
+        <a href="https://kalshibot.gumroad.com/l/kalshibot-enterprise?wanted=true"
+           class="btn-plan btn-plan-outline gumroad-button"
+           data-gumroad-overlay-open="true">
           Get Enterprise ($1,499)
-        </button>
+        </a>
       </div>
     </div>
 
@@ -729,7 +662,7 @@
         <div class="addon-pill">Optional Add-On for Licence Owners</div>
         <div class="addon-title-row">
           <h3>Support &amp; Updates</h3>
-          <div class="addon-price-tag">$29 <span>/ month · Cancel anytime</span></div>
+          <div class="addon-price-tag">$29 <span>/ month · $240/yr · Cancel anytime</span></div>
         </div>
         <p class="addon-desc">
           Already own a Desktop Licence—or want ongoing updates and direct troubleshooting? Add optional monthly coverage anytime. If you don't subscribe or cancel later, your purchased build keeps running indefinitely.
@@ -742,9 +675,11 @@
         </ul>
       </div>
       <div class="addon-action">
-        <button type="button" class="btn-plan btn-plan-outline" onclick="openCheckoutModal('plan_dPXJeuq4RWNZw', 'KalshiBot Support & Updates — $29/mo')">
-          Add Support ($29/mo)
-        </button>
+        <a href="https://kalshibot.gumroad.com/l/kalshibot-support?wanted=true"
+           class="btn-plan btn-plan-outline gumroad-button"
+           data-gumroad-overlay-open="true">
+          Support &amp; Updates ($29/mo · $240/yr)
+        </a>
         <span class="addon-subnote">Requires Desktop Licence</span>
       </div>
     </div>
@@ -801,11 +736,23 @@
     <div class="checkout-cta-box reveal">
       <div class="sh-label">Instant Checkout</div>
       <h2 style="font-family:'Syne',sans-serif; font-size:clamp(1.7rem,2.8vw,2.4rem); font-weight:700; letter-spacing:-0.025em; line-height:1.15; margin-bottom:0.875rem;">Launch checkout right here</h2>
-      <p style="color:var(--text-2); font-size:1rem; line-height:1.7; max-width:520px; margin:0 auto;">Select an option below to open the Whop checkout modal directly on this page.</p>
+      <p style="color:var(--text-2); font-size:1rem; line-height:1.7; max-width:520px; margin:0 auto;">Select an option below to open the Gumroad checkout overlay directly on this page.</p>
       <div class="cta-tier-row">
-        <button type="button" class="btn btn-primary" onclick="openCheckoutModal('plan_SUhzoYcSzVhOQ', 'KalshiBot Desktop Licence — $199')">Desktop Licence $199</button>
-        <button type="button" class="btn btn-ghost" onclick="openCheckoutModal('plan_nhewxbM9pgEuE', 'KalshiBot Enterprise — $1,499')">Enterprise $1,499</button>
-        <button type="button" class="btn btn-ghost" onclick="openCheckoutModal('plan_dPXJeuq4RWNZw', 'KalshiBot Support & Updates — $29/mo')">Add Support $29/mo</button>
+        <a href="https://kalshibot.gumroad.com/l/kalshibot?wanted=true"
+           class="btn btn-primary gumroad-button"
+           data-gumroad-overlay-open="true">
+          Desktop Licence $199
+        </a>
+        <a href="https://kalshibot.gumroad.com/l/kalshibot-enterprise?wanted=true"
+           class="btn btn-ghost gumroad-button"
+           data-gumroad-overlay-open="true">
+          Enterprise $1,499
+        </a>
+        <a href="https://kalshibot.gumroad.com/l/kalshibot-support?wanted=true"
+           class="btn btn-ghost gumroad-button"
+           data-gumroad-overlay-open="true">
+          Support &amp; Updates $29/mo
+        </a>
       </div>
       <p class="cta-note">Trading involves risk. Always test in Paper Trading mode first and manage your position sizing.</p>
     </div>
@@ -855,42 +802,6 @@
   </div>
 </footer>
 
-<!-- Pop-Out Checkout Modal -->
-<div id="kalshi-checkout-modal"
-     class="checkout-modal-backdrop"
-     role="dialog"
-     aria-modal="true"
-     aria-labelledby="kalshi-modal-title"
-     onclick="if (event.target === this) closeCheckoutModal();">
-  <div class="checkout-modal-card">
-    <div class="checkout-modal-header">
-      <span id="kalshi-modal-title" class="checkout-modal-title">KalshiBot Checkout</span>
-      <div class="checkout-modal-actions">
-        <a id="kalshi-modal-direct-link"
-           href="#"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="checkout-modal-direct">
-          Open in new tab ↗
-        </a>
-        <button type="button"
-                onclick="closeCheckoutModal()"
-                aria-label="Close checkout modal"
-                class="checkout-modal-close">
-          &times;
-        </button>
-      </div>
-    </div>
-
-    <iframe id="kalshi-checkout-iframe"
-            src=""
-            title="Whop Checkout"
-            allow="payment; clipboard-write"
-            class="checkout-modal-iframe">
-    </iframe>
-  </div>
-</div>
-
 <script>
   /* Nav scroll */
   const nav = document.getElementById('nav');
@@ -907,36 +818,9 @@
     document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
     if(!was) item.classList.add('open');
   }
-
-  /* Pop-Out Checkout Modal */
-  function openCheckoutModal(planId, label) {
-    const checkoutUrl = 'https://whop.com/checkout/' + encodeURIComponent(planId) + '/';
-    const modal = document.getElementById('kalshi-checkout-modal');
-    const iframe = document.getElementById('kalshi-checkout-iframe');
-    const titleEl = document.getElementById('kalshi-modal-title');
-    const directLink = document.getElementById('kalshi-modal-direct-link');
-
-    titleEl.textContent = label || 'KalshiBot Checkout';
-    directLink.href = checkoutUrl;
-    iframe.src = checkoutUrl;
-    modal.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeCheckoutModal() {
-    const modal = document.getElementById('kalshi-checkout-modal');
-    const iframe = document.getElementById('kalshi-checkout-iframe');
-
-    modal.classList.remove('open');
-    iframe.src = '';
-    document.body.style.overflow = '';
-  }
-
-  document.addEventListener('keydown', function(event) {
-    if (event.key === 'Escape') {
-      closeCheckoutModal();
-    }
-  });
 </script>
+
+<!-- Gumroad Overlay Script (loaded once) -->
+<script src="https://gumroad.com/js/gumroad.js"></script>
 </body>
 </html>
