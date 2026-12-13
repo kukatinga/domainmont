@@ -241,31 +241,8 @@
     .step h3 { font-family:'Syne',sans-serif; font-size:1rem; font-weight:700; margin-bottom:0.5rem; }
     .step p { font-size:0.855rem; color:var(--text-2); line-height:1.65; }
 
-    /* ── Billing Toggle & Pricing ── */
-    .billing-toggle-wrap {
-      display:flex; align-items:center; justify-content:center; gap:0.75rem;
-      margin-bottom:2.25rem;
-    }
-    .billing-pill {
-      display:inline-flex; background:var(--bg-card); border:1px solid var(--border-mid);
-      border-radius:100px; padding:4px; gap:4px;
-    }
-    .billing-btn {
-      padding:0.45rem 1.05rem; border-radius:100px; border:none;
-      background:transparent; color:var(--text-3);
-      font-family:'DM Sans',sans-serif; font-size:0.82rem; font-weight:600;
-      cursor:pointer; transition:all 0.2s;
-    }
-    .billing-btn.active {
-      background:var(--text-1); color:#0c0c0d;
-    }
-    .save-tag {
-      font-size:0.72rem; color:var(--green); background:var(--green-dim);
-      border:1px solid rgba(74,222,128,0.2); padding:0.2rem 0.65rem;
-      border-radius:100px; font-weight:600;
-    }
-
-    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; max-width:940px; margin:0 auto; }
+    /* ── Pricing ── */
+    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; max-width:960px; margin:0 auto; }
     .plan {
       background:var(--bg-card); border:1px solid var(--border);
       border-radius:var(--r-lg); padding:2rem; position:relative;
@@ -281,6 +258,7 @@
       background:var(--text-1); color:#0c0c0d;
       font-size:0.65rem; font-weight:700; letter-spacing:1px; text-transform:uppercase;
       padding:0.2rem 0.75rem; border-radius:100px;
+      white-space:nowrap;
     }
     .plan-name { font-family:'Syne',sans-serif; font-size:0.95rem; font-weight:700; margin-bottom:0.3rem; }
     .plan-desc { font-size:0.78rem; color:var(--text-3); margin-bottom:1.25rem; }
@@ -305,6 +283,10 @@
     .btn-plan-outline:hover { border-color:var(--border-hi); background:var(--bg-card-2); }
     .btn-plan-solid { background:var(--text-1); color:#0c0c0d; }
     .btn-plan-solid:hover { background:#d4d4d8; }
+    .pricing-footnote {
+      text-align:center; max-width:720px; margin:1.75rem auto 0;
+      font-size:0.8rem; color:var(--text-3); line-height:1.6;
+    }
 
     /* ── FAQ ── */
     .faq-list { max-width:680px; margin:0 auto; }
@@ -323,7 +305,7 @@
     .faq-a {
       max-height:0; overflow:hidden; transition:max-height 0.3s ease, padding 0.3s ease;
     }
-    .faq-item.open .faq-a { max-height:240px; padding-bottom:1.25rem; }
+    .faq-item.open .faq-a { max-height:260px; padding-bottom:1.25rem; }
     .faq-a p { font-size:0.875rem; color:var(--text-2); line-height:1.75; }
 
     /* ── Instant Checkout CTA Banner ── */
@@ -445,7 +427,7 @@
       .hero-grid { grid-template-columns:1fr; gap:3rem; }
       .feat-grid { grid-template-columns:repeat(2,1fr); }
       .steps-grid { grid-template-columns:1fr; }
-      .pricing-grid { grid-template-columns:1fr; max-width:380px; }
+      .pricing-grid { grid-template-columns:1fr; max-width:400px; }
       .footer-grid { grid-template-columns:1fr 1fr; }
     }
     @media(max-width:768px){
@@ -494,14 +476,14 @@
       <div>
         <div class="badge"><div class="badge-dot"></div>Desktop App Live · Windows &amp; macOS</div>
         <h1>Trade Kalshi<br><em>on autopilot.</em></h1>
-        <p class="hero-sub">No-code Windows and macOS desktop trading bot for Kalshi with AI Directional , Compounding, and Beast modes, paper trading, Telegram alerts , and full source code.</p>
+        <p class="hero-sub">Buy KalshiBot once and own it outright. No-code Windows and macOS desktop trading bot for Kalshi with AI Directional, Compounding, and Beast modes, paper trading, Telegram alerts, and full source code.</p>
         <div class="hero-btns">
-          <button type="button" class="btn btn-primary" onclick="openCheckoutModal('plan_ibCz665EFvW2g', 'KalshiBot Pro — $79/mo')">Get KalshiBot Pro →</button>
-          <a href="#pricing" class="btn btn-ghost">Compare Plans</a>
+          <button type="button" class="btn btn-primary" onclick="openCheckoutModal('plan_SUhzoYcSzVhOQ', 'KalshiBot Desktop Licence — $199')">Get Desktop Licence ($199) →</button>
+          <a href="#pricing" class="btn btn-ghost">Compare Options</a>
         </div>
         <div class="hero-stats">
+          <div><div class="stat-val">$199 Once</div><div class="stat-lbl">No Mandatory Sub</div></div>
           <div><div class="stat-val">3 Modes</div><div class="stat-lbl">AI · Compound · Beast</div></div>
-          <div><div class="stat-val">Win / Mac</div><div class="stat-lbl">Desktop Builds</div></div>
           <div><div class="stat-val">100%</div><div class="stat-lbl">Source Included</div></div>
         </div>
       </div>
@@ -537,13 +519,13 @@
     <div class="sh reveal">
       <div class="sh-label">Features</div>
       <h2>Built for serious traders</h2>
-      <p>Desktop automation with three trading modes, full source access, and direct control on Windows and macOS.</p>
+      <p>Desktop automation with three trading modes, full source access, and direct local control on Windows and macOS.</p>
     </div>
     <div class="feat-grid reveal">
       <div class="feat-card">
         <div class="feat-ico">🧠</div>
         <h3>AI Directional Mode</h3>
-        <p>Bring your own OpenRouter API key to run AI-assisted directional signals across active Kalshi contracts.</p>
+        <p>Bring your own OpenRouter API key to run AI-assisted directional signals across active Kalshi contracts with raw token rates.</p>
       </div>
       <div class="feat-card">
         <div class="feat-ico">📈</div>
@@ -558,17 +540,17 @@
       <div class="feat-card">
         <div class="feat-ico">💻</div>
         <h3>Full Source &amp; Desktop Installers</h3>
-        <p>Native installers for Windows and macOS plus full source code access and gated member downloads.</p>
+        <p>Native installers for Windows and macOS plus complete, unencrypted source code to audit and customise locally.</p>
       </div>
       <div class="feat-card">
         <div class="feat-ico">📱</div>
-        <h3>Telegram Alerts </h3>
-        <p>Receive live trade alerts, status updates, and session summaries .</p>
+        <h3>Telegram Alerts</h3>
+        <p>Receive live trade alerts, status updates, and session summaries directly on Telegram.</p>
       </div>
       <div class="feat-card">
-        <div class="feat-ico">🔄</div>
-        <h3>Monthly Updates</h3>
-        <p>Ongoing monthly updates, refinements, and feature drops delivered to active members.</p>
+        <div class="feat-ico">🔒</div>
+        <h3>100% Local API Security</h3>
+        <p>Your Kalshi and OpenRouter API keys stay strictly on your own computer or private VPS—never proxied through third-party servers.</p>
       </div>
     </div>
   </div>
@@ -582,18 +564,18 @@
     <div class="sh reveal">
       <div class="sh-label">How It Works</div>
       <h2>From checkout to live execution in minutes</h2>
-      <p>Purchase in the modal, download your desktop build from your member area, and configure your rules locally.</p>
+      <p>Purchase your Desktop Licence in the modal, download your installer from your member area, and configure your rules locally.</p>
     </div>
     <div class="steps-grid reveal">
       <div class="step">
         <div class="step-num">01</div>
-        <h3>Select Your Plan &amp; Checkout</h3>
-        <p>Choose Starter, Pro, or Enterprise and complete payment inside the checkout modal without leaving KalshiBot.</p>
+        <h3>Own the Desktop Licence</h3>
+        <p>Buy the KalshiBot Desktop Licence once ($199) in the checkout modal—no mandatory monthly subscription required.</p>
       </div>
       <div class="step">
         <div class="step-num">02</div>
         <h3>Download Windows or macOS Build</h3>
-        <p>Access your gated member hub to download the Windows or macOS installer and full source code.</p>
+        <p>Access your gated member area to download the 1-click Windows or macOS installer, setup guide, and full source code.</p>
       </div>
       <div class="step">
         <div class="step-num">03</div>
@@ -611,74 +593,70 @@
   <div class="wrap">
     <div class="sh reveal">
       <div class="sh-label">Pricing</div>
-      <h2>Simple, transparent pricing</h2>
-      <p>Pick a monthly or annual subscription for Starter and Pro, or grab Enterprise for custom builds.</p>
-    </div>
-
-    <div class="billing-toggle-wrap reveal">
-      <div class="billing-pill" role="group" aria-label="Billing frequency">
-        <button type="button" class="billing-btn active" id="btnMonthly" onclick="setBilling('monthly')">Monthly</button>
-        <button type="button" class="billing-btn" id="btnAnnual" onclick="setBilling('annual')">Annual</button>
-      </div>
-      <span class="save-tag">Save ~17% annually</span>
+      <h2>Own your trading automation</h2>
+      <p>Buy KalshiBot once and run it without a mandatory subscription—add optional ongoing updates &amp; support or custom Enterprise engineering whenever you need it.</p>
     </div>
 
     <div class="pricing-grid reveal">
-      <!-- Starter -->
-      <div class="plan">
-        <div class="plan-name">Starter</div>
-        <div class="plan-desc">Desktop bot with all three core modes</div>
-        <div class="plan-price" id="starterPrice">$29<sub>/mo</sub></div>
-        <div class="plan-note" id="starterNote">Billed monthly · Windows &amp; macOS</div>
+      <!-- Desktop Licence (Primary) -->
+      <div class="plan pop">
+        <div class="plan-badge">Own It Outright</div>
+        <div class="plan-name">Desktop Licence</div>
+        <div class="plan-desc">Complete desktop software &amp; source code</div>
+        <div class="plan-price">$199<sub>/once</sub></div>
+        <div class="plan-note">One-time payment · No mandatory subscription</div>
         <ul class="plan-feats">
-          <li><span class="ck">✓</span>AI Directional </li>
-          <li><span class="ck">✓</span>Compounding &amp; Beast modes</li>
-          <li><span class="ck">✓</span>Paper trading + Telegram alerts </li>
-          <li><span class="ck">✓</span>Full source code + monthly updates</li>
-          <li><span class="ck">✓</span>Gated member downloads</li>
+          <li><span class="ck">✓</span>Windows &amp; macOS desktop installers</li>
+          <li><span class="ck">✓</span>AI Directional, Compounding &amp; Beast modes</li>
+          <li><span class="ck">✓</span>Paper trading &amp; Telegram alerts</li>
+          <li><span class="ck">✓</span>Complete, unencrypted source code</li>
+          <li><span class="ck">✓</span>Keep using your purchased build indefinitely</li>
         </ul>
-        <button type="button" class="btn-plan btn-plan-outline" id="starterBtn" onclick="openCheckoutModal('plan_SUhzoYcSzVhOQ', 'KalshiBot Starter — $29/mo')">
-          Buy Starter ($29/mo)
+        <button type="button" class="btn-plan btn-plan-solid" onclick="openCheckoutModal('plan_SUhzoYcSzVhOQ', 'KalshiBot Desktop Licence — $199')">
+          Buy Desktop Licence ($199)
         </button>
       </div>
 
-      <!-- Pro -->
-      <div class="plan pop">
-        <div class="plan-badge">Most Popular</div>
-        <div class="plan-name">Pro</div>
-        <div class="plan-desc">For active traders scaling execution</div>
-        <div class="plan-price" id="proPrice">$79<sub>/mo</sub></div>
-        <div class="plan-note" id="proNote">Billed monthly · Windows &amp; macOS</div>
+      <!-- Support & Updates (Optional Add-On) -->
+      <div class="plan">
+        <div class="plan-name">Support &amp; Updates</div>
+        <div class="plan-desc">Optional ongoing maintenance &amp; priority help</div>
+        <div class="plan-price">$29<sub>/mo</sub></div>
+        <div class="plan-note">Optional add-on · Cancel anytime</div>
         <ul class="plan-feats">
-          <li><span class="ck">✓</span>Everything in KalshiBot Starter</li>
-          <li><span class="ck">✓</span>AI Directional, Compounding &amp; Beast modes</li>
-          <li><span class="ck">✓</span>Paper trading + Telegram alerts </li>
-          <li><span class="ck">✓</span>Full source code + monthly updates</li>
-          <li><span class="ck">✓</span>Priority support &amp; gated downloads</li>
+          <li><span class="ck">✓</span>Ongoing software releases &amp; improvements</li>
+          <li><span class="ck">✓</span>Kalshi API &amp; OpenRouter compatibility fixes</li>
+          <li><span class="ck">✓</span>Installation, Telegram &amp; setup assistance</li>
+          <li><span class="ck">✓</span>Early access to beta features &amp; roadmap voting</li>
+          <li><span class="ck">✓</span>Priority support over non-subscribers</li>
         </ul>
-        <button type="button" class="btn-plan btn-plan-solid" id="proBtn" onclick="openCheckoutModal('plan_ibCz665EFvW2g', 'KalshiBot Pro — $79/mo')">
-          Buy Pro ($79/mo)
+        <button type="button" class="btn-plan btn-plan-outline" onclick="openCheckoutModal('plan_dPXJeuq4RWNZw', 'KalshiBot Support & Updates — $29/mo')">
+          Add Support &amp; Updates ($29/mo)
         </button>
       </div>
 
       <!-- Enterprise -->
       <div class="plan">
         <div class="plan-name">Enterprise</div>
-        <div class="plan-desc">Custom builds tailored to your setup</div>
-        <div class="plan-price">$1499<sub>/once</sub></div>
-        <div class="plan-note">Custom builds · Full source &amp; updates</div>
+        <div class="plan-desc">Custom strategy builds &amp; 1-on-1 engineering</div>
+        <div class="plan-price">$1,499<sub>/once</sub></div>
+        <div class="plan-note">One-time · Tailored implementation</div>
         <ul class="plan-feats">
-          <li><span class="ck">✓</span>Custom strategy &amp; execution builds</li>
-          <li><span class="ck">✓</span>Tailored setup &amp; configuration</li>
-          <li><span class="ck">✓</span>AI Directional, Compounding &amp; Beast modes</li>
-          <li><span class="ck">✓</span>Full source code + monthly updates</li>
-          <li><span class="ck">✓</span>Gated member downloads</li>
+          <li><span class="ck">✓</span>Everything in KalshiBot Desktop Licence</li>
+          <li><span class="ck">✓</span>1 custom trading strategy built on KalshiBot</li>
+          <li><span class="ck">✓</span>1 custom integration, webhook or workflow setup</li>
+          <li><span class="ck">✓</span>1-on-1 Windows VPS &amp; multi-subaccount setup</li>
+          <li><span class="ck">✓</span>30 days priority engineering &amp; bug-fix support</li>
         </ul>
-        <button type="button" class="btn-plan btn-plan-outline" onclick="openCheckoutModal('plan_nhewxbM9pgEuE', 'KalshiBot Enterprise — $1499')">
-          Buy Enterprise ($1499)
+        <button type="button" class="btn-plan btn-plan-outline" onclick="openCheckoutModal('plan_nhewxbM9pgEuE', 'KalshiBot Enterprise — $1,499')">
+          Get Enterprise ($1,499)
         </button>
       </div>
     </div>
+
+    <p class="pricing-footnote reveal">
+      Support &amp; Updates ($29/mo) is completely optional—if you don't subscribe or cancel later, your purchased Desktop Licence keeps running indefinitely (cancelling simply pauses future software updates, API compatibility patches, and direct support).
+    </p>
   </div>
 </section>
 
@@ -689,32 +667,36 @@
   <div class="wrap">
     <div class="sh reveal">
       <div class="sh-label">FAQ</div>
-      <h2>Common questions</h2>
+      <h2>Frequently asked questions</h2>
     </div>
     <div class="faq-list reveal">
       <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Where do my Kalshi API keys live? Do you have access to my funds?<span class="ico">+</span></button>
+        <div class="faq-a"><p>Your API keys never leave your computer. KalshiBot runs 100% locally on your Windows/macOS desktop or your own private VPS and communicates directly with Kalshi's servers—we never see, store, or proxy your keys or funds.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What is the difference between the $199 Desktop Licence, $29/mo Support &amp; Updates, and Enterprise?<span class="ico">+</span></button>
+        <div class="faq-a"><p>$199 Desktop Licence gives permanent ownership of the Windows/macOS app, all 3 strategies, Telegram alerts &amp; source code with no subscription. $29/mo adds optional updates &amp; priority support. $1,499 Enterprise adds custom strategies &amp; VPS setup.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What happens if I don't subscribe to Support &amp; Updates—or if I cancel it later?<span class="ico">+</span></button>
+        <div class="faq-a"><p>Your purchased desktop application continues to run indefinitely with all three strategies and existing integrations intact. Cancelling the optional $29/month plan simply pauses future software updates, API compatibility patches, and direct technical support.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Do I really get the full source code?<span class="ico">+</span></button>
+        <div class="faq-a"><p>Yes. Both the $199 Desktop Licence and the $1,499 Enterprise package include the 1-click desktop installers and the complete, unencrypted source code so you can audit every line of risk policy, sizing, and order execution yourself (for personal/internal use; redistribution or resale is not permitted).</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Can I run KalshiBot 24/7?<span class="ico">+</span></button>
+        <div class="faq-a"><p>Yes. While it runs right on your local desktop, you can install it on your own Windows VPS (such as an AWS us-east-2 instance near Kalshi's matching engine) for 24/7 automated execution with ultra-low latency.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Do I need an OpenRouter API key to run the AI Directional strategy?<span class="ico">+</span></button>
+        <div class="faq-a"><p>AI Directional uses Bring-Your-Own-Key via OpenRouter: plug in your own API key to pay raw token rates with no markup, choose your LLMs (including free ones), and set your own spend limits. Compounding and Beast strategies run locally with no OpenRouter key needed.</p></div>
+      </div>
+      <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">Is KalshiBot affiliated with Kalshi Inc.?<span class="ico">+</span></button>
         <div class="faq-a"><p>No. KalshiBot is an independent third-party tool that connects to Kalshi. We are not affiliated with, endorsed by, or in any way officially connected to Kalshi Inc. "Kalshi" is a trademark of Kalshi Inc.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">How do I download the Windows or macOS installer after buying?<span class="ico">+</span></button>
-        <div class="faq-a"><p>Once your checkout completes in the modal, access your member hub on Whop and open the Content section to download the Windows (.exe) or macOS (.dmg) build and source package.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">What modes and features are included in the desktop app?<span class="ico">+</span></button>
-        <div class="faq-a"><p>KalshiBot includes AI Directional (bring your own OpenRouter key), Compounding, and Beast modes, paper trading support, Telegram notifications , full source code, and monthly updates.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">What makes the Enterprise plan different?<span class="ico">+</span></button>
-        <div class="faq-a"><p>Enterprise focuses on custom builds tailored to your specific trading logic and workflow requirements alongside the core desktop capabilities, full source code, and monthly updates.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">Is my money safe? Does KalshiBot hold my funds?<span class="ico">+</span></button>
-        <div class="faq-a"><p>Your funds stay in your own Kalshi account. KalshiBot runs as a desktop application using your API credentials and never takes custody of your funds.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">Can I test before trading live?<span class="ico">+</span></button>
-        <div class="faq-a"><p>Yes. Paper trading mode is built in so you can test your configuration and alerts before trading live.</p></div>
       </div>
     </div>
   </div>
@@ -728,15 +710,13 @@
     <div class="checkout-cta-box reveal">
       <div class="sh-label">Instant Checkout</div>
       <h2 style="font-family:'Syne',sans-serif; font-size:clamp(1.7rem,2.8vw,2.4rem); font-weight:700; letter-spacing:-0.025em; line-height:1.15; margin-bottom:0.875rem;">Launch checkout right here</h2>
-      <p style="color:var(--text-2); font-size:1rem; line-height:1.7; max-width:500px; margin:0 auto;">Select your plan below to open the checkout modal directly on this page and unlock your member downloads.</p>
+      <p style="color:var(--text-2); font-size:1rem; line-height:1.7; max-width:520px; margin:0 auto;">Select an option below to open the Whop checkout modal directly on this page and unlock your member downloads immediately.</p>
       <div class="cta-tier-row">
-        <button type="button" class="btn btn-ghost" onclick="openCheckoutModal('plan_SUhzoYcSzVhOQ', 'KalshiBot Starter — $29/mo')">Starter $29/mo</button>
-        <button type="button" class="btn btn-ghost" onclick="openCheckoutModal('plan_ExHASZzhbDxGK', 'KalshiBot Starter — $290/yr')">Starter $290/yr</button>
-        <button type="button" class="btn btn-primary" onclick="openCheckoutModal('plan_ibCz665EFvW2g', 'KalshiBot Pro — $79/mo')">Pro $79/mo</button>
-        <button type="button" class="btn btn-ghost" onclick="openCheckoutModal('plan_dPXJeuq4RWNZw', 'KalshiBot Pro — $790/yr')">Pro $790/yr</button>
-        <button type="button" class="btn btn-ghost" onclick="openCheckoutModal('plan_nhewxbM9pgEuE', 'KalshiBot Enterprise — $1499')">Enterprise $1499</button>
+        <button type="button" class="btn btn-primary" onclick="openCheckoutModal('plan_SUhzoYcSzVhOQ', 'KalshiBot Desktop Licence — $199')">Desktop Licence $199</button>
+        <button type="button" class="btn btn-ghost" onclick="openCheckoutModal('plan_dPXJeuq4RWNZw', 'KalshiBot Support & Updates — $29/mo')">Support &amp; Updates $29/mo</button>
+        <button type="button" class="btn btn-ghost" onclick="openCheckoutModal('plan_nhewxbM9pgEuE', 'KalshiBot Enterprise — $1,499')">Enterprise $1,499</button>
       </div>
-      <p class="cta-note">Trading involves risk. Always test carefully and manage your position sizing.</p>
+      <p class="cta-note">Trading involves risk. Always test in Paper Trading mode first and manage your position sizing.</p>
     </div>
   </div>
 </section>
@@ -835,54 +815,6 @@
     const was = item.classList.contains('open');
     document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
     if(!was) item.classList.add('open');
-  }
-
-  /* Monthly / Annual Billing Switcher */
-  function setBilling(cycle) {
-    const btnMonthly = document.getElementById('btnMonthly');
-    const btnAnnual = document.getElementById('btnAnnual');
-    const starterPrice = document.getElementById('starterPrice');
-    const starterNote = document.getElementById('starterNote');
-    const starterBtn = document.getElementById('starterBtn');
-    const proPrice = document.getElementById('proPrice');
-    const proNote = document.getElementById('proNote');
-    const proBtn = document.getElementById('proBtn');
-
-    if (cycle === 'annual') {
-      btnAnnual.classList.add('active');
-      btnMonthly.classList.remove('active');
-
-      starterPrice.innerHTML = '$290<sub>/yr</sub>';
-      starterNote.textContent = 'Billed annually · Windows & macOS';
-      starterBtn.textContent = 'Buy Starter ($290/yr)';
-      starterBtn.onclick = function() {
-        openCheckoutModal('plan_ExHASZzhbDxGK', 'KalshiBot Starter — $290/yr');
-      };
-
-      proPrice.innerHTML = '$790<sub>/yr</sub>';
-      proNote.textContent = 'Billed annually · Windows & macOS';
-      proBtn.textContent = 'Buy Pro ($790/yr)';
-      proBtn.onclick = function() {
-        openCheckoutModal('plan_dPXJeuq4RWNZw', 'KalshiBot Pro — $790/yr');
-      };
-    } else {
-      btnMonthly.classList.add('active');
-      btnAnnual.classList.remove('active');
-
-      starterPrice.innerHTML = '$29<sub>/mo</sub>';
-      starterNote.textContent = 'Billed monthly · Windows & macOS';
-      starterBtn.textContent = 'Buy Starter ($29/mo)';
-      starterBtn.onclick = function() {
-        openCheckoutModal('plan_SUhzoYcSzVhOQ', 'KalshiBot Starter — $29/mo');
-      };
-
-      proPrice.innerHTML = '$79<sub>/mo</sub>';
-      proNote.textContent = 'Billed monthly · Windows & macOS';
-      proBtn.textContent = 'Buy Pro ($79/mo)';
-      proBtn.onclick = function() {
-        openCheckoutModal('plan_ibCz665EFvW2g', 'KalshiBot Pro — $79/mo');
-      };
-    }
   }
 
   /* Pop-Out Checkout Modal */
