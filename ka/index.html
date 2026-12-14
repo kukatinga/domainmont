@@ -183,11 +183,11 @@
       background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent 60%);
       z-index:-1;
     }
-    .hero-video-wrap mux-player {
+    .hero-video-wrap iframe {
       width:100%;
       height:100%;
+      border:none;
       display:block;
-      --media-object-fit: contain;
     }
     .hero-video-badge {
       position:absolute;
@@ -460,6 +460,7 @@
         display:block;
         position:relative;
         margin:0 auto;
+        width:100%;
         max-width:340px;
         border-radius:var(--r-xl);
         overflow:hidden;
@@ -468,12 +469,7 @@
         aspect-ratio:3 / 4;
         box-shadow:0 24px 80px rgba(0,0,0,0.4);
       }
-      .hero-video-mobile mux-player {
-        width:100%;
-        height:100%;
-        display:block;
-        --media-object-fit: contain;
-      }
+      .hero-video-mobile iframe { width:100%; height:100%; border:none; display:block; }
       .hero-video-mobile .hero-video-badge { font-size:0.65rem; }
     }
     @media(max-width:640px){
@@ -483,8 +479,6 @@
       .wrap { padding:0 1rem; }
     }
   </style>
-  <!-- Mux Player Web Component -->
-  <script src="https://cdn.jsdelivr.net/npm/@mux/mux-player"></script>
 </head>
 <body>
 
@@ -541,31 +535,25 @@
       <!-- Desktop hero video (product demo, 16:9) -->
       <div class="hero-video-wrap">
         <span class="hero-video-badge">Product demo</span>
-        <mux-player
-          id="hero-demo-video"
-          playback-id="HNnOxKoJPDvFg2F02dSoC00BZqmvI8bM9BnheVkqzxSEA"
-          stream-type="on-demand"
-          autoplay="muted"
-          muted
-          loop
-          playsinline
-          style="--controls: none; width: 100%; height: 100%; display: block;"
-        ></mux-player>
+        <iframe
+          src="https://player.mux.com/jsdXMG00m01ONVzTYy8L3cf01ViHL3QzSkYK01EQ400m02xT8?autoplay=muted&loop=true"
+          style="width: 100%; border: none; aspect-ratio: 16/9;"
+          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+          allowfullscreen
+          title="KalshiBot Desktop Demo"
+        ></iframe>
       </div>
 
       <!-- Mobile portrait hero video (3:4) -->
       <div class="hero-video-mobile">
         <span class="hero-video-badge">Demo</span>
-        <mux-player
-          id="hero-mobile-video"
-          playback-id="XzR00XUYyp02OGdng4pJDVuRPzr01HIl9YqSt00AEPVbTUQ"
-          stream-type="on-demand"
-          autoplay="muted"
-          muted
-          loop
-          playsinline
-          style="--controls: none; width: 100%; height: 100%; display: block;"
-        ></mux-player>
+        <iframe
+          src="https://player.mux.com/XzR00XUYyp02OGdng4pJDVuRPzr01HIl9YqSt00AEPVbTUQ?autoplay=muted&loop=true"
+          style="width: 100%; border: none; aspect-ratio: 3/4;"
+          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+          allowfullscreen
+          title="KalshiBot Mobile Demo"
+        ></iframe>
       </div>
     </div>
   </div>
