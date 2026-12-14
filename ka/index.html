@@ -183,11 +183,11 @@
       background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent 60%);
       z-index:-1;
     }
-    .hero-video-wrap video {
+    .hero-video-wrap mux-player {
       width:100%;
       height:100%;
-      object-fit:contain; /* Changed from cover to contain so no clipping */
       display:block;
+      --media-object-fit: contain;
     }
     .hero-video-badge {
       position:absolute;
@@ -205,6 +205,7 @@
       font-size:0.7rem;
       color:var(--text-2);
       font-weight:500;
+      pointer-events:none;
     }
     .hero-video-badge::before {
       content:'';
@@ -467,7 +468,12 @@
         aspect-ratio:3 / 4;
         box-shadow:0 24px 80px rgba(0,0,0,0.4);
       }
-      .hero-video-mobile video { width:100%; height:100%; object-fit:contain; display:block; }
+      .hero-video-mobile mux-player {
+        width:100%;
+        height:100%;
+        display:block;
+        --media-object-fit: contain;
+      }
       .hero-video-mobile .hero-video-badge { font-size:0.65rem; }
     }
     @media(max-width:640px){
@@ -477,8 +483,8 @@
       .wrap { padding:0 1rem; }
     }
   </style>
-  <!-- Mux HLS Player Library -->
-  <script src="https://cdn.jsdelivr.net/npm/@mux/playback-core@0.1.1/dist/playback-core.min.js"></script>
+  <!-- Mux Player Web Component -->
+  <script src="https://cdn.jsdelivr.net/npm/@mux/mux-player"></script>
 </head>
 <body>
 
@@ -535,35 +541,31 @@
       <!-- Desktop hero video (product demo, 16:9) -->
       <div class="hero-video-wrap">
         <span class="hero-video-badge">Product demo</span>
-        <video
+        <mux-player
           id="hero-demo-video"
-          autoplay
+          playback-id="HNnOxKoJPDvFg2F02dSoC00BZqmvI8bM9BnheVkqzxSEA"
+          stream-type="on-demand"
+          autoplay="muted"
           muted
           loop
           playsinline
-          preload="metadata"
-          poster="https://image.mux.com/HNnOxKoJPDvFg2F02dSoC00BZqmvI8bM9BnheVkqzxSEA/thumbnail.jpg?width=1280&time=2"
-        >
-          <!-- Using Mux HLS Stream -->
-          <source src="https://stream.mux.com/HNnOxKoJPDvFg2F02dSoC00BZqmvI8bM9BnheVkqzxSEA.m3u8" type="application/x-mpegURL">
-        </video>
+          style="--controls: none; width: 100%; height: 100%; display: block;"
+        ></mux-player>
       </div>
 
       <!-- Mobile portrait hero video (3:4) -->
       <div class="hero-video-mobile">
         <span class="hero-video-badge">Demo</span>
-        <video
+        <mux-player
           id="hero-mobile-video"
-          autoplay
+          playback-id="XzR00XUYyp02OGdng4pJDVuRPzr01HIl9YqSt00AEPVbTUQ"
+          stream-type="on-demand"
+          autoplay="muted"
           muted
           loop
           playsinline
-          preload="metadata"
-          poster="https://image.mux.com/XzR00XUYyp02OGdng4pJDVuRPzr01HIl9YqSt00AEPVbTUQ/thumbnail.jpg?width=720&time=1"
-        >
-          <!-- Using Mux HLS Stream -->
-          <source src="https://stream.mux.com/XzR00XUYyp02OGdng4pJDVuRPzr01HIl9YqSt00AEPVbTUQ.m3u8" type="application/x-mpegURL">
-        </video>
+          style="--controls: none; width: 100%; height: 100%; display: block;"
+        ></mux-player>
       </div>
     </div>
   </div>
@@ -933,49 +935,7 @@
       closeCheckoutModal();
     }
   });
-
-  /* Mux Hero Video Setup */
-  (function () {
-    // Initialize the Mux HLS player on both videos
-    const videoIds = ['hero-demo-video', 'hero-mobile-video'];
-    
-    videoIds.forEach(id => {
-      const video = document.getElementById(id);
-      if (!video) return;
-
-      // Mux playback-core automatically handles HLS (.m3u8) 
-      // on Chrome/Firefox/Edge. Safari plays it natively.
-      if (window.muxPlaybackCore) {
-        // If the library is available, attach it (this isn't strictly 
-        // necessary for simple autoplay, but ensures full compat).
-        const src = video.querySelector('source').src;
-        window.muxPlaybackCore.attachMedia(video, src);
-      }
-      
-      // Force play on first user interaction (fixes Safari mobile autoplay issues)
-      const tryPlay = () => {
-        if (video.paused) {
-          video.play().catch(() => {});
-        }
-      };
-      document.addEventListener('touchstart', tryPlay, { once: true, passive: true });
-      document.addEventListener('click', tryPlay, { once: true });
-
-      // Pause when scrolled out of view
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              video.play().catch(() => {});
-            } else {
-              video.pause();
-            }
-          });
-        }, { threshold: 0.1 });
-        io.observe(video);
-      }
-    });
-  })();
 </script>
 </body>
 </html>
+```[cite: 1]
