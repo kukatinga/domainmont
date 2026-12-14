@@ -197,6 +197,22 @@
     @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
     @keyframes fadein { to{opacity:1} }
 
+    /* ── Demo video ── */
+    .demo-wrap { max-width:1000px; margin:0 auto; }
+    .demo-frame {
+      position:relative; background:var(--bg-card);
+      border:1px solid var(--border-mid); border-radius:var(--r-xl);
+      overflow:hidden; box-shadow:0 24px 80px rgba(0,0,0,0.45);
+    }
+    .demo-frame::after {
+      content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+      background:linear-gradient(135deg, rgba(255,255,255,0.06), transparent 40%);
+    }
+    .demo-frame iframe { display:block; width:100%; border:0; }
+    .demo-landscape iframe { aspect-ratio:16/9; }
+    .demo-portrait { display:none; max-width:440px; margin:0 auto; }
+    .demo-portrait iframe { aspect-ratio:4/5; }
+
     /* ── Divider ── */
     .divider { border:none; border-top:1px solid var(--border); margin:0; }
 
@@ -554,6 +570,8 @@
       .hero-btns { flex-direction:column; }
       .hero-btns .btn { justify-content:center; }
       section { padding:4rem 0; }
+      .demo-landscape { display:none; }
+      .demo-portrait { display:block; }
       .footer-grid { grid-template-columns:1fr; gap:2rem; }
     }
     @media(max-width:640px){
@@ -607,7 +625,7 @@
              class="btn btn-primary">
             Get Desktop Licence ($199) →
           </a>
-          <a href="#pricing" class="btn btn-ghost">See Pricing</a>
+          <a href="#demo" class="btn btn-ghost">▶ See it in action</a>
         </div>
         <div class="hero-stats">
           <div><div class="stat-val">$199 Once</div><div class="stat-lbl">No Mandatory Sub</div></div>
@@ -634,6 +652,35 @@
             <div class="tl" style="animation-delay:3.8s"><span class="tp">$</span> _<span class="tcursor"></span></div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- Demo video -->
+<section id="demo">
+  <div class="wrap">
+    <div class="sh reveal">
+      <div class="sh-label">Demo</div>
+      <h2>See it in action</h2>
+      <p>Pick your strategy, choose Demo or Production mode, and start the bot, all from the desktop control center.</p>
+    </div>
+    <div class="demo-wrap reveal">
+      <div class="demo-frame demo-landscape">
+        <iframe id="demo-landscape"
+          data-src="https://player.mux.com/3heHZnxGvhgt9FEo0102rxTTdoUOP4bAfLawJnEKqOCOk?autoplay&muted&loop&controls=0"
+          title="KalshiBot desktop app demo"
+          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+          allowfullscreen></iframe>
+      </div>
+      <div class="demo-frame demo-portrait">
+        <iframe id="demo-portrait"
+          data-src="https://player.mux.com/vwYs4t00mjLivHDhFi75aTOmaUUHxk9PK9HaovuxRnfk?autoplay&muted&loop&controls=0"
+          title="KalshiBot desktop app demo (mobile)"
+          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+          allowfullscreen></iframe>
       </div>
     </div>
   </div>
@@ -952,6 +999,27 @@
   /* Reveal */
   const ro = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('active'); ro.unobserve(e.target); } }), {threshold:0.08});
   document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  /* Demo video: load only the version that fits the screen, when it nears the viewport */
+  (function () {
+    const mq = window.matchMedia('(max-width: 768px)');
+    const land = document.getElementById('demo-landscape');
+    const port = document.getElementById('demo-portrait');
+    const sec = document.getElementById('demo');
+    if (!land || !port || !sec) return;
+    let near = false;
+    function load() {
+      if (!near) return;
+      const use = mq.matches ? port : land;
+      const other = mq.matches ? land : port;
+      if (!use.src) use.src = use.dataset.src;
+      if (other.src) other.removeAttribute('src');
+    }
+    new IntersectionObserver((es, o) => {
+      if (es.some(e => e.isIntersecting)) { near = true; load(); o.disconnect(); }
+    }, { rootMargin: '300px 0px' }).observe(sec);
+    mq.addEventListener('change', load);
+  })();
 
   /* FAQ */
   function toggleFaq(btn) {
