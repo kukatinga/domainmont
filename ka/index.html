@@ -172,7 +172,7 @@
       border-radius:var(--r-xl);
       overflow:hidden;
       border:1px solid var(--border-mid);
-      background:var(--bg-card);
+      background:#000;
       aspect-ratio:16 / 9;
       box-shadow:0 24px 80px rgba(0,0,0,0.35);
     }
@@ -186,7 +186,7 @@
     .hero-video-wrap video {
       width:100%;
       height:100%;
-      object-fit:cover;
+      object-fit:contain; /* Changed from cover to contain so no clipping */
       display:block;
     }
     .hero-video-badge {
@@ -463,11 +463,11 @@
         border-radius:var(--r-xl);
         overflow:hidden;
         border:1px solid var(--border-mid);
-        background:var(--bg-card);
+        background:#000;
         aspect-ratio:3 / 4;
         box-shadow:0 24px 80px rgba(0,0,0,0.4);
       }
-      .hero-video-mobile video { width:100%; height:100%; object-fit:cover; display:block; }
+      .hero-video-mobile video { width:100%; height:100%; object-fit:contain; display:block; }
       .hero-video-mobile .hero-video-badge { font-size:0.65rem; }
     }
     @media(max-width:640px){
@@ -477,6 +477,8 @@
       .wrap { padding:0 1rem; }
     }
   </style>
+  <!-- Mux HLS Player Library -->
+  <script src="https://cdn.jsdelivr.net/npm/@mux/playback-core@0.1.1/dist/playback-core.min.js"></script>
 </head>
 <body>
 
@@ -542,7 +544,8 @@
           preload="metadata"
           poster="https://image.mux.com/HNnOxKoJPDvFg2F02dSoC00BZqmvI8bM9BnheVkqzxSEA/thumbnail.jpg?width=1280&time=2"
         >
-          <source src="https://stream.mux.com/HNnOxKoJPDvFg2F02dSoC00BZqmvI8bM9BnheVkqzxSEA/high.mp4" type="video/mp4">
+          <!-- Using Mux HLS Stream -->
+          <source src="https://stream.mux.com/HNnOxKoJPDvFg2F02dSoC00BZqmvI8bM9BnheVkqzxSEA.m3u8" type="application/x-mpegURL">
         </video>
       </div>
 
@@ -558,7 +561,8 @@
           preload="metadata"
           poster="https://image.mux.com/XzR00XUYyp02OGdng4pJDVuRPzr01HIl9YqSt00AEPVbTUQ/thumbnail.jpg?width=720&time=1"
         >
-          <source src="https://stream.mux.com/XzR00XUYyp02OGdng4pJDVuRPzr01HIl9YqSt00AEPVbTUQ/high.mp4" type="video/mp4">
+          <!-- Using Mux HLS Stream -->
+          <source src="https://stream.mux.com/XzR00XUYyp02OGdng4pJDVuRPzr01HIl9YqSt00AEPVbTUQ.m3u8" type="application/x-mpegURL">
         </video>
       </div>
     </div>
@@ -930,38 +934,47 @@
     }
   });
 
-  /* Mux hero video — pause offscreen videos to save bandwidth */
+  /* Mux Hero Video Setup */
   (function () {
-    const videos = document.querySelectorAll(
-      '#hero-demo-video, #hero-mobile-video'
-    );
-    if (!videos.length) return;
+    // Initialize the Mux HLS player on both videos
+    const videoIds = ['hero-demo-video', 'hero-mobile-video'];
+    
+    videoIds.forEach(id => {
+      const video = document.getElementById(id);
+      if (!video) return;
 
-    const tryPlay = () => {
-      videos.forEach(v => {
-        if (v.paused) {
-          v.play().catch(() => { /* user gesture required — poster remains */ });
+      // Mux playback-core automatically handles HLS (.m3u8) 
+      // on Chrome/Firefox/Edge. Safari plays it natively.
+      if (window.muxPlaybackCore) {
+        // If the library is available, attach it (this isn't strictly 
+        // necessary for simple autoplay, but ensures full compat).
+        const src = video.querySelector('source').src;
+        window.muxPlaybackCore.attachMedia(video, src);
+      }
+      
+      // Force play on first user interaction (fixes Safari mobile autoplay issues)
+      const tryPlay = () => {
+        if (video.paused) {
+          video.play().catch(() => {});
         }
-      });
-    };
+      };
+      document.addEventListener('touchstart', tryPlay, { once: true, passive: true });
+      document.addEventListener('click', tryPlay, { once: true });
 
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          const v = entry.target;
-          if (entry.isIntersecting) {
-            v.play().catch(() => {});
-          } else {
-            v.pause();
-          }
-        });
-      }, { threshold: 0.25 });
-      videos.forEach(v => io.observe(v));
-    }
-
-    /* Mobile Safari sometimes needs a user gesture to start playback */
-    document.addEventListener('touchstart', tryPlay, { once: true, passive: true });
-    document.addEventListener('click', tryPlay, { once: true });
+      // Pause when scrolled out of view
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              video.play().catch(() => {});
+            } else {
+              video.pause();
+            }
+          });
+        }, { threshold: 0.1 });
+        io.observe(video);
+      }
+    });
   })();
 </script>
 </body>
